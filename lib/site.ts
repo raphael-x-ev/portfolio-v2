@@ -6,7 +6,7 @@ export const site = {
   links: {
     github: "https://github.com/raphael-x-ev",
     linkedin: "https://www.linkedin.com/in/raphael-e-valdez/",
-    email: "mailto:raphaeal.valdez.e@gmail.com",
+    email: "mailto:raphael.valdez.e@gmail.com",
   },
 } as const;
 
@@ -14,4 +14,5 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "Career", href: "/career" },
   { label: "Projects", href: "/projects" },
+  { label: "Build Log", href: "/build-log" },
 ] as const;
