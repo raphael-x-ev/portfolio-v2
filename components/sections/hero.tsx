@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { GithubIcon, LinkedinIcon, WhatsappIcon, EmailIcon } from "@/components/ui/icons";
 
 export function Hero() {
   return (
@@ -31,9 +32,42 @@ export function Hero() {
             href={site.links.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk hover:bg-space-indigo-400 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk hover:bg-space-indigo-400 transition-colors"
           >
+            <WhatsappIcon className="w-4 h-4" />
             WhatsApp (+63 960 580 5215)
+          </a>
+        </div>
+
+        {/* Social Icons row */}
+        <div className="flex items-center gap-4 pt-4 border-t border-space-indigo-300/60">
+          <a
+            href={site.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"
+            aria-label="GitHub Profile"
+          >
+            <GithubIcon className="w-5 h-5" />
+            <span>GitHub</span>
+          </a>
+          <a
+            href={site.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"
+            aria-label="LinkedIn Profile"
+          >
+            <LinkedinIcon className="w-5 h-5" />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href={site.links.email}
+            className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"
+            aria-label="Email Contact"
+          >
+            <EmailIcon className="w-5 h-5" />
+            <span>Email</span>
           </a>
         </div>
       </div>
