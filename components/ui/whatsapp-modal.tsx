@@ -34,7 +34,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="rounded-lg p-1.5 text-lilac-ash-800 hover:bg-space-indigo-300 hover:text-parchment transition-colors"
+            className="cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 hover:bg-space-indigo-300 hover:text-parchment transition-colors"
             aria-label="Close modal"
           >
             ✕
@@ -49,7 +49,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
           <span>{phone}</span>
           <button
             onClick={handleCopy}
-            className="rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment hover:bg-dusty-grape transition-colors"
+            className="cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment hover:bg-dusty-grape transition-colors"
           >
             {copied ? "Copied!" : "Copy"}
           </button>
@@ -66,7 +66,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
           </a>
           <button
             onClick={() => setIsOpen(false)}
-            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
+            className="cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
           >
             Close
           </button>
@@ -79,7 +79,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={className}
+        className={`cursor-pointer ${className}`}
         type="button"
       >
         <WhatsappIcon className="w-4 h-4" />
