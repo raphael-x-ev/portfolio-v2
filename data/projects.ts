@@ -17,8 +17,8 @@ export const projects: Project[] = [
   },
   {
     slug: "react-baguiosbest",
-    title: "Baguio's Best",
-    description: "Web application showcasing the best spots, culture, and attractions of Baguio built with React.",
+    title: "Baguio's Best Choice Food Products",
+    description: "Static Landing Page for showcasing products of Baguio's Best Choice Food Products built with React.",
     tags: ["React", "JavaScript", "CSS"],
     repo: "https://github.com/raphael-x-ev/react-baguiosbest",
   },
