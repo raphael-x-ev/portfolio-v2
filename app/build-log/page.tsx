@@ -18,32 +18,40 @@ export default function BuildLogPage() {
 
   useEffect(() => {
     async function fetchLogs() {
-      const fetchedLogs: WorkLogEntry[] = [];
-      const today = new Date();
+      try {
+        const listRes = await fetch("https://api.github.com/repos/raphael-x-ev/work-log/contents");
+        if (!listRes.ok) return;
 
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(today);
-        d.setDate(today.getDate() - i);
-        const dateStr = d.toISOString().split("T")[0];
+        const items = await listRes.json();
+        if (!Array.isArray(items)) return;
 
-        const url = `https://raw.githubusercontent.com/raphael-x-ev/work-log/main/${dateStr}.md`;
+        const mdFiles = items.filter(
+          (item: any) => item.type === "file" && /^\d{4}-\d{2}-\d{2}\.md$/.test(item.name)
+        );
 
-        try {
-          const res = await fetch(url);
-          if (res.ok) {
-            const text = await res.text();
-            const parsed = parseMarkdownLog(text, dateStr);
+        mdFiles.sort((a: any, b: any) => b.name.localeCompare(a.name));
+        const recentFiles = mdFiles.slice(0, 7);
+
+        const fetchedLogs: WorkLogEntry[] = [];
+
+        for (const file of recentFiles) {
+          const fileRes = await fetch(file.download_url);
+          if (fileRes.ok) {
+            const text = await fileRes.text();
+            const fallbackDate = file.name.replace(".md", "");
+            const parsed = parseMarkdownLog(text, fallbackDate);
             if (parsed) {
               fetchedLogs.push(parsed);
             }
           }
-        } catch (err) {
-          // Ignore missing days
         }
-      }
 
-      setLogs(fetchedLogs);
-      setLoading(false);
+        setLogs(fetchedLogs);
+      } catch (err) {
+        console.error("Failed to fetch work logs:", err);
+      } finally {
+        setLoading(false);
+      }
     }
 
     fetchLogs();
