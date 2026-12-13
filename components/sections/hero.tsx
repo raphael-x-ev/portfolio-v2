@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
-import { GithubIcon, LinkedinIcon, WhatsappIcon, EmailIcon } from "@/components/ui/icons";
+import { GithubIcon, LinkedinIcon, EmailIcon } from "@/components/ui/icons";
+import { WhatsappButton } from "@/components/ui/whatsapp-modal";
 
 export function Hero() {
   return (
@@ -29,18 +30,16 @@ export function Hero() {
             View Career
           </a>
           <a
-            href={site.links.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk hover:bg-space-indigo-400 transition-colors"
+            href="/resume.pdf"
+            download="Raphael_Valdez_Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk hover:bg-space-indigo-400 transition-colors shadow-sm"
           >
-            <WhatsappIcon className="w-4 h-4" />
-            WhatsApp (+63 960 580 5215)
+            Download Resume
           </a>
         </div>
 
         {/* Social Icons row */}
-        <div className="flex items-center gap-4 pt-4 border-t border-space-indigo-300/60">
+        <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-space-indigo-300/60">
           <a
             href={site.links.github}
             target="_blank"
@@ -61,6 +60,7 @@ export function Hero() {
             <LinkedinIcon className="w-5 h-5" />
             <span>LinkedIn</span>
           </a>
+          <WhatsappButton className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors" />
           <a
             href={site.links.email}
             className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"

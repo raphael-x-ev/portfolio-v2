@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
-import { GithubIcon, LinkedinIcon, WhatsappIcon, EmailIcon } from "@/components/ui/icons";
+import { GithubIcon, LinkedinIcon, EmailIcon } from "@/components/ui/icons";
+import { WhatsappButton } from "@/components/ui/whatsapp-modal";
 
 export function Footer() {
   return (
@@ -17,10 +18,7 @@ export function Footer() {
             <LinkedinIcon className="w-4 h-4" />
             <span>LinkedIn</span>
           </a>
-          <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-almond-silk transition-colors" aria-label="WhatsApp">
-            <WhatsappIcon className="w-4 h-4" />
-            <span>WhatsApp</span>
-          </a>
+          <WhatsappButton className="flex items-center gap-1.5 hover:text-almond-silk transition-colors" />
           <a href={site.links.email} className="flex items-center gap-1.5 hover:text-almond-silk transition-colors" aria-label="Email">
             <EmailIcon className="w-4 h-4" />
             <span>Email</span>
