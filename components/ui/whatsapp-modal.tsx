@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { WhatsappIcon } from "@/components/ui/icons";
 
 export function WhatsappButton({ className = "" }: { className?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const phone = "+63 960 580 5215";
   const rawPhone = "639605805215";
@@ -15,6 +21,59 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  const modalContent = isOpen && mounted ? (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-space-indigo-100/80 backdrop-blur-md p-4">
+      <div className="relative w-full max-w-md rounded-2xl border border-space-indigo-300 bg-space-indigo-200 p-6 shadow-2xl flex flex-col gap-4 text-parchment">
+        <div className="flex items-center justify-between border-b border-space-indigo-300 pb-3">
+          <div className="flex items-center gap-2.5">
+            <div className="rounded-lg bg-space-indigo-300 p-2 text-almond-silk">
+              <WhatsappIcon className="w-5 h-5" />
+            </div>
+            <h3 className="text-lg font-semibold">WhatsApp Contact</h3>
+          </div>
+          <button
+            onClick={() => setIsOpen(false)}
+            className="rounded-lg p-1.5 text-lilac-ash-800 hover:bg-space-indigo-300 hover:text-parchment transition-colors"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p className="text-sm text-lilac-ash-900 leading-relaxed">
+          Connect with me on WhatsApp using the number below or open a direct chat:
+        </p>
+
+        <div className="flex items-center justify-between rounded-xl border border-space-indigo-300 bg-space-indigo-100 p-4 font-mono text-lg text-almond-silk">
+          <span>{phone}</span>
+          <button
+            onClick={handleCopy}
+            className="rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment hover:bg-dusty-grape transition-colors"
+          >
+            {copied ? "Copied!" : "Copy"}
+          </button>
+        </div>
+
+        <div className="flex gap-3 pt-2">
+          <a
+            href={`https://wa.me/${rawPhone}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 hover:bg-parchment transition-colors shadow-sm"
+          >
+            Open WhatsApp
+          </a>
+          <button
+            onClick={() => setIsOpen(false)}
+            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <>
@@ -27,58 +86,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
         <span>WhatsApp</span>
       </button>
 
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-space-indigo-100/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-md rounded-2xl border border-space-indigo-300 bg-space-indigo-200 p-6 shadow-xl flex flex-col gap-4 text-parchment">
-            <div className="flex items-center justify-between border-b border-space-indigo-300 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="rounded-lg bg-space-indigo-300 p-2 text-almond-silk">
-                  <WhatsappIcon className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-semibold">WhatsApp Contact</h3>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="rounded-lg p-1.5 text-lilac-ash-800 hover:bg-space-indigo-300 hover:text-parchment transition-colors"
-                aria-label="Close modal"
-              >
-                ✕
-              </button>
-            </div>
-
-            <p className="text-sm text-lilac-ash-900 leading-relaxed">
-              Connect with me on WhatsApp using the number below or open a direct chat:
-            </p>
-
-            <div className="flex items-center justify-between rounded-xl border border-space-indigo-300 bg-space-indigo-100 p-4 font-mono text-lg text-almond-silk">
-              <span>{phone}</span>
-              <button
-                onClick={handleCopy}
-                className="rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment hover:bg-dusty-grape transition-colors"
-              >
-                {copied ? "Copied!" : "Copy"}
-              </button>
-            </div>
-
-            <div className="flex gap-3 pt-2">
-              <a
-                href={`https://wa.me/${rawPhone}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 hover:bg-parchment transition-colors shadow-sm"
-              >
-                Open WhatsApp
-              </a>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {mounted && modalContent ? createPortal(modalContent, document.body) : null}
     </>
   );
 }
