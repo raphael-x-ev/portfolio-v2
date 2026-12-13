@@ -2,13 +2,49 @@ import { site } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="text-5xl font-bold tracking-tight text-black dark:text-white">
-        {site.name}
-      </h1>
-      <p className="max-w-xl text-lg text-zinc-600 dark:text-zinc-400">
-        {site.description}
-      </p>
+    <section className="flex flex-col gap-8 py-8">
+      <div className="flex flex-col gap-4 rounded-2xl border border-space-indigo-300 bg-space-indigo-200/50 p-8 shadow-sm backdrop-blur">
+        <div className="inline-flex w-fit items-center gap-2 rounded-full bg-space-indigo-300 px-3 py-1 text-xs font-medium text-almond-silk border border-space-indigo-400">
+          <span className="h-2 w-2 rounded-full bg-almond-silk" />
+          Available for Opportunities
+        </div>
+        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-parchment">
+          {site.name}
+        </h1>
+        <p className="max-w-xl text-lg text-lilac-ash-900 leading-relaxed">
+          {site.description} Crafting robust web applications, scalable architectures, and delightful user experiences.
+        </p>
+        <div className="flex flex-wrap gap-4 pt-2">
+          <a
+            href="/projects"
+            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 hover:bg-parchment transition-colors shadow-sm"
+          >
+            Explore Projects
+          </a>
+          <a
+            href="/career"
+            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
+          >
+            View Career
+          </a>
+        </div>
+      </div>
+
+      {/* Highlights / Quick Stats Grid */}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/30 p-5">
+          <h3 className="text-sm font-medium text-lilac-ash-800">Focus</h3>
+          <p className="mt-1 text-lg font-semibold text-parchment">Full Stack Engineering</p>
+        </div>
+        <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/30 p-5">
+          <h3 className="text-sm font-medium text-lilac-ash-800">Stack</h3>
+          <p className="mt-1 text-lg font-semibold text-parchment">React, Next.js, TypeScript</p>
+        </div>
+        <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/30 p-5">
+          <h3 className="text-sm font-medium text-lilac-ash-800">Location</h3>
+          <p className="mt-1 text-lg font-semibold text-parchment">Remote / Global</p>
+        </div>
+      </div>
     </section>
   );
 }

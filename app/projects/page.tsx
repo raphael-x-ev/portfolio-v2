@@ -3,26 +3,26 @@ import { projects } from "@/data/projects";
 
 export default function ProjectsPage() {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 py-8">
       <SectionHeading>Projects</SectionHeading>
 
       <ul className="grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <li
             key={project.slug}
-            className="flex flex-col gap-2 rounded-lg border border-zinc-200 p-5 dark:border-zinc-800"
+            className="flex flex-col gap-3 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-6 transition-colors hover:border-space-indigo-400"
           >
-            <h3 className="font-semibold text-black dark:text-white">
+            <h3 className="font-semibold text-parchment text-lg">
               {project.title}
             </h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="text-sm text-lilac-ash-900 leading-relaxed">
               {project.description}
             </p>
             <div className="mt-auto flex flex-wrap gap-2 pt-2">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                  className="rounded-md bg-space-indigo-300 px-2.5 py-1 text-xs font-medium text-almond-silk border border-space-indigo-400/50"
                 >
                   {tag}
                 </span>
@@ -31,9 +31,11 @@ export default function ProjectsPage() {
             {(project.href ?? project.repo) && (
               <a
                 href={project.href ?? project.repo}
-                className="text-sm text-zinc-600 underline hover:text-black dark:text-zinc-400 dark:hover:text-white"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-almond-silk hover:text-parchment transition-colors pt-2 w-fit"
               >
-                View
+                View Project →
               </a>
             )}
           </li>
