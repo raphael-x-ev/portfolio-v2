@@ -19,7 +19,7 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
         <h3 className="text-base font-semibold text-parchment">
           {log.title}
         </h3>
-        <span className="text-xs font-medium text-almond-silk">
+        <span className="text-xs font-medium text-almond-silk text-nowrap">
           {log.date}
         </span>
       </div>
