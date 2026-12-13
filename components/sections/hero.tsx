@@ -27,6 +27,14 @@ export function Hero() {
           >
             View Career
           </a>
+          <a
+            href={site.links.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk hover:bg-space-indigo-400 transition-colors"
+          >
+            WhatsApp (+63 960 580 5215)
+          </a>
         </div>
       </div>
 

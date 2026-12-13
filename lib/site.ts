@@ -7,6 +7,7 @@ export const site = {
     github: "https://github.com/raphael-x-ev",
     linkedin: "https://www.linkedin.com/in/raphael-e-valdez/",
     email: "mailto:raphael.valdez.e@gmail.com",
+    whatsapp: "https://wa.me/639605805215",
   },
 } as const;
 
