@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
-import { GithubIcon, LinkedinIcon, EmailIcon } from "@/components/ui/icons";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { WhatsappButton } from "@/components/ui/whatsapp-modal";
+import { EmailButton } from "@/components/ui/email-modal";
 
 export function Footer() {
   return (
@@ -19,10 +20,7 @@ export function Footer() {
             <span>LinkedIn</span>
           </a>
           <WhatsappButton className="flex items-center gap-1.5 hover:text-almond-silk transition-colors" />
-          <a href={site.links.email} className="flex items-center gap-1.5 hover:text-almond-silk transition-colors" aria-label="Email">
-            <EmailIcon className="w-4 h-4" />
-            <span>Email</span>
-          </a>
+          <EmailButton className="flex items-center gap-1.5 hover:text-almond-silk transition-colors" />
         </div>
       </div>
     </footer>

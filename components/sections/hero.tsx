@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
-import { GithubIcon, LinkedinIcon, EmailIcon } from "@/components/ui/icons";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { WhatsappButton } from "@/components/ui/whatsapp-modal";
+import { EmailButton } from "@/components/ui/email-modal";
 
 export function Hero() {
   return (
@@ -61,14 +62,7 @@ export function Hero() {
             <span>LinkedIn</span>
           </a>
           <WhatsappButton className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors" />
-          <a
-            href={site.links.email}
-            className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"
-            aria-label="Email Contact"
-          >
-            <EmailIcon className="w-5 h-5" />
-            <span>Email</span>
-          </a>
+          <EmailButton className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors" />
         </div>
       </div>
 
