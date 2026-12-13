@@ -11,22 +11,25 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
   const hasMore = lines.length > 3;
 
   return (
-    <article className="flex flex-col gap-4 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-6 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-space-indigo-300/60 pb-3">
-        <h3 className="text-xl font-semibold text-parchment">
+    <article
+      onClick={() => setIsExpanded(!isExpanded)}
+      className="flex flex-col gap-3 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-5 shadow-sm cursor-pointer transition-colors hover:border-space-indigo-400"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-space-indigo-300/60 pb-2">
+        <h3 className="text-base font-semibold text-parchment">
           {log.title}
         </h3>
-        <span className="text-sm font-medium text-almond-silk">
+        <span className="text-xs font-medium text-almond-silk">
           {log.date}
         </span>
       </div>
 
       {log.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {log.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-space-indigo-300 px-2.5 py-1 text-xs font-medium text-almond-silk border border-space-indigo-400/50"
+              className="rounded-md bg-space-indigo-300 px-2 py-0.5 text-xs font-medium text-almond-silk border border-space-indigo-400/50"
             >
               {tag}
             </span>
@@ -40,12 +43,9 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
       </div>
 
       {hasMore && (
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-1 w-fit text-xs font-semibold text-almond-silk hover:text-parchment transition-colors cursor-pointer"
-        >
+        <span className="mt-1 w-fit text-xs font-semibold text-almond-silk hover:text-parchment transition-colors">
           {isExpanded ? "Show Less ↑" : "Show More ↓"}
-        </button>
+        </span>
       )}
     </article>
   );
