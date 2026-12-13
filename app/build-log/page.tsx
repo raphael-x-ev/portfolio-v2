@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getLast7DaysLogs } from "@/lib/github-logs";
+import { BuildLogCard } from "@/components/build-log-card";
 
 export default async function BuildLogPage() {
   const logs = await getLast7DaysLogs();
@@ -13,41 +14,12 @@ export default async function BuildLogPage() {
 
       {logs.length === 0 ? (
         <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-6 text-lilac-ash-900">
-          No work log entries found for the last 7 days on GitHub.
+          No work log entries found for the last 7 days on GitHub. (Make sure your token has access to the private repository).
         </div>
       ) : (
         <div className="flex flex-col gap-6">
           {logs.map((log) => (
-            <article
-              key={log.date}
-              className="flex flex-col gap-4 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-6 shadow-sm"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-space-indigo-300/60 pb-3">
-                <h3 className="text-xl font-semibold text-parchment">
-                  {log.title}
-                </h3>
-                <span className="text-sm font-medium text-almond-silk">
-                  {log.date}
-                </span>
-              </div>
-
-              {log.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {log.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-space-indigo-300 px-2.5 py-1 text-xs font-medium text-almond-silk border border-space-indigo-400/50"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div className="text-lilac-ash-900 whitespace-pre-line text-sm leading-relaxed">
-                {log.content}
-              </div>
-            </article>
+            <BuildLogCard key={log.date} log={log} />
           ))}
         </div>
       )}

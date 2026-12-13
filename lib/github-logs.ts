@@ -9,7 +9,11 @@ export type WorkLogEntry = {
 export async function getLast7DaysLogs(): Promise<WorkLogEntry[]> {
   const logs: WorkLogEntry[] = [];
   const token = process.env.GITHUB_TOKEN;
-  const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
+  const headers: HeadersInit = {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    Accept: "application/vnd.github.v3.raw",
+    "User-Agent": "Portfolio-App",
+  };
 
   // Generate last 7 days dates (YYYY-MM-DD)
   const today = new Date();
@@ -18,7 +22,7 @@ export async function getLast7DaysLogs(): Promise<WorkLogEntry[]> {
     d.setDate(today.getDate() - i);
     const dateStr = d.toISOString().split("T")[0];
 
-    const url = `https://raw.githubusercontent.com/raphael-x-ev/work-log/main/${dateStr}.md`;
+    const url = `https://api.github.com/repos/raphael-x-ev/work-log/contents/${dateStr}.md`;
 
     try {
       const res = await fetch(url, { headers, next: { revalidate: 3600 } });
