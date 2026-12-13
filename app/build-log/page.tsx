@@ -59,9 +59,20 @@ export default function BuildLogPage() {
 
   return (
     <div className="flex flex-col gap-8 py-8">
-      <SectionHeading>Build Log</SectionHeading>
+      <div className="flex items-center justify-between">
+        <SectionHeading>Build Log</SectionHeading>
+        {loading && (
+          <div className="flex items-center gap-2.5 rounded-full bg-space-indigo-200 px-3 py-1 border border-space-indigo-300">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-almond-silk opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-almond-silk" />
+            </span>
+            <span className="text-xs font-medium text-almond-silk">Fetching live...</span>
+          </div>
+        )}
+      </div>
       <p className="text-lilac-ash-900 leading-relaxed">
-        Recent AI work logs fetched live directly from the <code className="text-almond-silk">work-log</code> GitHub repository.
+        Recent AI work logs fetched live directly from the <code className="text-almond-silk">work-log</code> GitHub repository for the last 7 days.
       </p>
 
       {loading ? (
