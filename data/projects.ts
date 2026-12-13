@@ -16,6 +16,13 @@ export const projects: Project[] = [
     repo: "https://github.com/raphael-x-ev/portfolio-v2",
   },
   {
+    slug: "react-baguiosbest",
+    title: "Baguio's Best",
+    description: "Web application showcasing the best spots, culture, and attractions of Baguio built with React.",
+    tags: ["React", "JavaScript", "CSS"],
+    repo: "https://github.com/raphael-x-ev/react-baguiosbest",
+  },
+  {
     slug: "portfolio-v1",
     title: "Portfolio v1",
     description: "Initial version of personal portfolio built with React, React Router, Semantic UI React, and Webpack.",
