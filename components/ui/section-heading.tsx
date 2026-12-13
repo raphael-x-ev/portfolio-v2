@@ -7,7 +7,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ children, className }: SectionHeadingProps) {
   return (
-    <h2 className={cn("text-3xl font-bold text-black dark:text-white", className)}>
+    <h2 className={cn("text-3xl font-bold tracking-tight text-parchment", className)}>
       {children}
     </h2>
   );
