@@ -84,7 +84,7 @@ export default function BuildLogPage() {
         </div>
       </div>
       <p className="text-lilac-ash-900 leading-relaxed">
-        Recent AI work logs fetched live directly from the <code className="text-almond-silk">work-log</code> GitHub repository for the last 7 days.
+        Recent AI work logs fetched live directly from the <code className="text-almond-silk">work-log</code> GitHub repository.
       </p>
 
       {loading ? (
