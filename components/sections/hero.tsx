@@ -8,7 +8,10 @@ export function Hero() {
     <section className="flex flex-col gap-8 py-8">
       <div className="flex flex-col gap-4 rounded-2xl border border-space-indigo-300 bg-space-indigo-200/50 p-8 shadow-sm backdrop-blur">
         <div className="inline-flex w-fit items-center gap-2 rounded-full bg-space-indigo-300 px-3 py-1 text-xs font-medium text-almond-silk border border-space-indigo-400">
-          <span className="h-2 w-2 rounded-full bg-almond-silk" />
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
           Available for Opportunities
         </div>
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-parchment">
