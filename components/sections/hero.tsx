@@ -23,20 +23,20 @@ export function Hero() {
         <div className="flex flex-wrap gap-4 pt-2">
           <a
             href="/projects"
-            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-parchment hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
+            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-almond-silk-400)] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
           >
             Explore Projects
           </a>
           <a
             href="/career"
-            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-space-indigo-400 hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
+            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
           >
             View Career
           </a>
           <a
             href="/resume.pdf"
             download="Raphael_Valdez_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-space-indigo-400 hover:text-parchment hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape hover:text-parchment"
           >
             Download Resume
           </a>
