@@ -16,7 +16,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-lg border border-space-indigo-400/50 bg-space-indigo-300/60 px-3.5 py-2 text-sm font-medium text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-dusty-grape-500)] hover:bg-dusty-grape-400 hover:text-parchment active:translate-y-[3px] active:shadow-none"
+                className="whitespace-nowrap rounded-lg border border-space-indigo-400/50 bg-dusty-grape-300 px-3.5 py-2 text-sm font-medium text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_4px_0_0_var(--color-dusty-grape-500)] hover:bg-dusty-grape-400 hover:text-parchment active:translate-y-[3px] active:shadow-none"
               >
                 {item.label}
               </Link>

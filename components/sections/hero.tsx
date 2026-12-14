@@ -23,20 +23,20 @@ export function Hero() {
         <div className="flex flex-wrap gap-4 pt-2">
           <a
             href="/projects"
-            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-almond-silk-400)] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
+            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),0_4px_0_0_var(--color-almond-silk-400)] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
           >
             Explore Projects
           </a>
           <a
             href="/career"
-            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
+            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
           >
             View Career
           </a>
           <a
             href="/resume.pdf"
             download="Raphael_Valdez_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape hover:text-parchment"
+            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape hover:text-parchment"
           >
             Download Resume
           </a>
