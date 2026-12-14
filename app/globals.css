@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root {
+@theme {
   --color-space-indigo: #22223b;
   --color-space-indigo-100: #07070c;
   --color-space-indigo-200: #0d0d17;
