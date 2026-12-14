@@ -7,10 +7,10 @@ export default function BuildLogLoading() {
         <SectionHeading>Build Log</SectionHeading>
         <div className="flex items-center gap-2.5 rounded-full bg-space-indigo-200 px-3 py-1 border border-space-indigo-300">
           <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-almond-silk opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-almond-silk" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500" />
           </span>
-          <span className="text-xs font-medium text-almond-silk">Loading logs...</span>
+          <span className="text-xs font-medium text-orange-400">Loading logs...</span>
         </div>
       </div>
       <p className="text-lilac-ash-900 leading-relaxed">
