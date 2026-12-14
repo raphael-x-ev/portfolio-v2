@@ -19,8 +19,8 @@ export const projects: Project[] = [
     slug: "triangle-pos",
     title: "Triangle POS",
     description:
-      "Web-based point-of-sale system for small and large stores, with barcode scanner device integration and monthly sales summaries. A vibe-coded product I built and sell.",
-    tags: ["React", "TypeScript", "Vite", "Expo", "Vibe Coded"],
+      "Web-based point-of-sale system for small and large stores, with barcode scanner device integration and monthly sales summaries. A product I built and sell.",
+    tags: ["React", "TypeScript", "Vite", "Expo"],
     repo: "https://github.com/raphael-x-ev/triangle-pos",
   },
   {
