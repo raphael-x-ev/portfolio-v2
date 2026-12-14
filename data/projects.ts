@@ -16,6 +16,14 @@ export const projects: Project[] = [
     repo: "https://github.com/raphael-x-ev/portfolio-v2",
   },
   {
+    slug: "triangle-pos",
+    title: "Triangle POS",
+    description:
+      "Web-based point-of-sale system for small and large stores, with barcode scanner device integration and monthly sales summaries. A product I built and sell.",
+    tags: ["React", "TypeScript", "Vite", "Expo"],
+    repo: "https://github.com/raphael-x-ev/triangle-pos",
+  },
+  {
     slug: "react-baguiosbest",
     title: "Baguio's Best Choice Food Products",
     description: "Static Landing Page for showcasing products of Baguio's Best Choice Food Products built with React.",
