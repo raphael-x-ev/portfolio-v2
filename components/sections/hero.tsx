@@ -23,20 +23,20 @@ export function Hero() {
         <div className="flex flex-wrap gap-4 pt-2">
           <a
             href="/projects"
-            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 hover:bg-parchment transition-colors shadow-sm"
+            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-parchment hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
           >
             Explore Projects
           </a>
           <a
             href="/career"
-            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
+            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-space-indigo-400 hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
           >
             View Career
           </a>
           <a
             href="/resume.pdf"
             download="Raphael_Valdez_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk hover:bg-space-indigo-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-space-indigo-400 hover:text-parchment hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
           >
             Download Resume
           </a>

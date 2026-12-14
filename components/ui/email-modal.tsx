@@ -33,7 +33,7 @@ export function EmailButton({ className = "" }: { className?: string }) {
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 hover:bg-space-indigo-300 hover:text-parchment transition-colors"
+            className="cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 transition-all duration-200 ease-out hover:scale-110 hover:bg-space-indigo-300 hover:text-parchment active:scale-95"
             aria-label="Close modal"
           >
             ✕
@@ -48,7 +48,7 @@ export function EmailButton({ className = "" }: { className?: string }) {
           <span className="truncate mr-2">{email}</span>
           <button
             onClick={handleCopy}
-            className="cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment hover:bg-dusty-grape transition-colors shrink-0"
+            className="cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-dusty-grape hover:shadow-md hover:shadow-black/30 active:translate-y-0 active:scale-95 shrink-0"
           >
             {copied ? "Copied!" : "Copy"}
           </button>
@@ -57,13 +57,13 @@ export function EmailButton({ className = "" }: { className?: string }) {
         <div className="flex gap-3 pt-2">
           <a
             href={`mailto:${email}`}
-            className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 hover:bg-parchment transition-colors shadow-sm"
+            className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-parchment hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
           >
             Send Email
           </a>
           <button
             onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment hover:bg-space-indigo-400 transition-colors"
+            className="cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-space-indigo-400 hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-[0.98]"
           >
             Close
           </button>
