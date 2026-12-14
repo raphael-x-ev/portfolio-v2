@@ -17,24 +17,39 @@ export default function BuildLogLoading() {
         Fetching latest AI work logs from GitHub...
       </p>
 
-      {/* Render 3 placeholder skeleton cards with animate-pulse */}
+      {/* Render 3 placeholder skeleton cards with pulsing text lines */}
       <div className="flex flex-col gap-6">
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="flex flex-col gap-3 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-5 animate-pulse"
+            className="flex flex-col gap-3 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-5"
           >
             <div className="flex items-baseline justify-between gap-2 border-b border-space-indigo-300/60 pb-2">
-              <div className="h-5 w-1/2 rounded bg-space-indigo-300/80" />
-              <div className="h-4 w-20 rounded bg-space-indigo-300/80" />
+              <div className="h-5 w-1/2 animate-pulse rounded bg-space-indigo-300/80" />
+              <div
+                className="h-4 w-20 animate-pulse rounded bg-space-indigo-300/80"
+                style={{ animationDelay: "150ms" }}
+              />
             </div>
             <div className="flex gap-2 pt-1">
-              <div className="h-5 w-16 rounded bg-space-indigo-300/60" />
-              <div className="h-5 w-20 rounded bg-space-indigo-300/60" />
+              <div
+                className="h-5 w-16 animate-pulse rounded bg-space-indigo-300/60"
+                style={{ animationDelay: "300ms" }}
+              />
+              <div
+                className="h-5 w-20 animate-pulse rounded bg-space-indigo-300/60"
+                style={{ animationDelay: "450ms" }}
+              />
             </div>
             <div className="space-y-2 pt-2">
-              <div className="h-4 w-full rounded bg-space-indigo-300/60" />
-              <div className="h-4 w-3/4 rounded bg-space-indigo-300/60" />
+              <div
+                className="h-4 w-full animate-pulse rounded bg-space-indigo-300/60"
+                style={{ animationDelay: "600ms" }}
+              />
+              <div
+                className="h-4 w-3/4 animate-pulse rounded bg-space-indigo-300/60"
+                style={{ animationDelay: "750ms" }}
+              />
             </div>
           </div>
         ))}
