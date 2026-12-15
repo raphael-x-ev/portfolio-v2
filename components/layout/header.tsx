@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { softShadowDarkSm } from "@/components/ui/button-styles";
 import { nav, site } from "@/lib/site";
 
 export function Header() {
@@ -11,12 +12,12 @@ export function Header() {
         
         {/* Responsive Tabs Navigation */}
         <nav aria-label="Main Navigation" className="w-full sm:w-auto">
-          <div className="flex overflow-x-auto gap-2 no-scrollbar pt-1 pb-2 sm:flex-wrap sm:items-center sm:overflow-visible">
+          <div className="flex overflow-x-auto gap-2 no-scrollbar pt-1 pb-[14px] sm:flex-wrap sm:items-center sm:overflow-visible sm:pb-2">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-lg border border-space-indigo-400/50 bg-dusty-grape-400 px-3.5 py-2 text-sm font-medium text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_4px_0_0_var(--color-dusty-grape-600)] hover:bg-dusty-grape-500 hover:text-parchment active:translate-y-[3px] active:shadow-none"
+                className={`whitespace-nowrap rounded-lg border border-space-indigo-400/50 bg-dusty-grape-400 px-3.5 py-2 text-sm font-medium text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out hover:bg-dusty-grape-500 hover:text-parchment ${softShadowDarkSm}`}
               >
                 {item.label}
               </Link>

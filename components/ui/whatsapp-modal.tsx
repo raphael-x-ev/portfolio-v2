@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { WhatsappIcon } from "@/components/ui/icons";
+import { softShadowDark, softShadowDarkSm, softShadowLight } from "@/components/ui/button-styles";
 
 export function WhatsappButton({ className = "" }: { className?: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,7 +35,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_2px_0_0_var(--color-space-indigo-600)] hover:bg-space-indigo-300 hover:text-parchment active:translate-y-[2px] active:shadow-none"
+            className={`cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out hover:bg-space-indigo-300 hover:text-parchment ${softShadowDarkSm}`}
             aria-label="Close modal"
           >
             ✕
@@ -49,7 +50,7 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
           <span>{phone}</span>
           <button
             onClick={handleCopy}
-            className="cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment transition-[background-color,box-shadow,transform] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_3px_0_0_var(--color-space-indigo-600)] hover:bg-dusty-grape active:translate-y-[2px] active:shadow-none"
+            className={`cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment transition-[background-color,box-shadow,transform] duration-300 ease-out hover:bg-dusty-grape ${softShadowDarkSm}`}
           >
             {copied ? "Copied!" : "Copy"}
           </button>
@@ -60,13 +61,13 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
             href={`https://wa.me/${rawPhone}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),0_4px_0_0_var(--color-almond-silk-400)] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
+            className={`flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out hover:bg-parchment ${softShadowLight}`}
           >
             Open WhatsApp
           </a>
           <button
             onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_4px_0_0_var(--color-space-indigo-600)] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
+            className={`cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out hover:bg-dusty-grape ${softShadowDark}`}
           >
             Close
           </button>
