@@ -96,7 +96,7 @@ export default function BuildLogPage() {
           <button
             type="button"
             onClick={() => setAttempt((n) => n + 1)}
-            className="w-fit cursor-pointer rounded-lg border border-red-500/40 bg-red-500/15 px-4 py-2 text-sm font-semibold text-red-300 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[0_3px_0_0_rgba(127,29,29,0.55)] hover:bg-red-500/25 active:translate-y-[2px] active:shadow-none"
+            className="w-fit cursor-pointer rounded-lg border border-red-500/40 bg-red-500/15 px-4 py-2 text-sm font-semibold text-red-300 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[3px_3px_0_0_rgba(127,29,29,0.55)] hover:bg-red-500/25 active:translate-x-[1px] active:translate-y-[2px] active:shadow-none"
           >
             Try again
           </button>
